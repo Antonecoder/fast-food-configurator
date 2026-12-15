@@ -1,0 +1,6 @@
+# Per-user Xcode state: open files, panel layout, breakpoints.
+# It differs for every developer, so sharing it only creates noise and conflicts.
+xcuserdata/
+
+# Finder service files.
+.DS_Store
