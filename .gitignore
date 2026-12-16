@@ -4,3 +4,6 @@ xcuserdata/
 
 # Finder service files.
 .DS_Store
+
+# Build output of the artwork generator, a Swift package inside Artwork/.
+.build/
