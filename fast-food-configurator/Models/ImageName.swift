@@ -6,6 +6,8 @@ enum ImageName: String {
     
     case pizzaHalf = "pizza-half"
     
+    case pizzaReference = "pizza-reference"
+    
     case pizzaCheese = "pizza-cheese"
     
     case pizzaBeef = "pizza-beef"
@@ -31,4 +33,6 @@ enum ImageName: String {
     case pizzaPepperoniPiece = "pizza-pepperoni-piece"
     
     case saladPlate = "salad-plate"
+    
+    case saladReference = "salad-reference"
 }
