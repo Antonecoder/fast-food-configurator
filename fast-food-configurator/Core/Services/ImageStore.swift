@@ -1,6 +1,13 @@
 import ImageIO
 
-actor ImageStore {
+protocol IImageStore: Actor {
+    
+    // MARK: - Methods
+    
+    func image(imageName: ImageName) async throws -> CGImage
+}
+
+actor ImageStore: IImageStore {
     
     // MARK: - Dependencies
     
@@ -20,7 +27,7 @@ actor ImageStore {
         self.imageDataDecoder = imageDataDecoder
     }
     
-    // MARK: - Methods
+    // MARK: - IImageStore
     
     func image(imageName: ImageName) async throws -> CGImage {
         if let image = cache[imageName] {
