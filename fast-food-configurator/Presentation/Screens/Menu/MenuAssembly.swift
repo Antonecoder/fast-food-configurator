@@ -1,11 +1,6 @@
 import SwiftUI
 
-protocol IMenuDependencies {
-    
-    // MARK: - Properties
-    
-    var imageStore: IImageStore { get }
-}
+protocol IMenuDependencies {}
 
 struct MenuAssembly {
     

@@ -19,6 +19,7 @@ import SwiftUI
     var body: some Scene {
         WindowGroup {
             RootHostView(appCoordinator: appCoordinator)
+                .environment(\.imageStore, dependencyContainer.imageStore)
         }
     }
 }

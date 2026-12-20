@@ -15,6 +15,6 @@ struct MenuView: View {
     // MARK: - View
     
     var body: some View {
-        Color.clear
+        ImageView(imageName: .pizzaReference)
     }
 }

@@ -4,7 +4,7 @@ protocol IImageStore: Actor {
     
     // MARK: - Methods
     
-    func image(imageName: ImageName) async throws -> CGImage
+    func load(imageName: ImageName) async throws -> CGImage
 }
 
 actor ImageStore: IImageStore {
@@ -29,7 +29,7 @@ actor ImageStore: IImageStore {
     
     // MARK: - IImageStore
     
-    func image(imageName: ImageName) async throws -> CGImage {
+    func load(imageName: ImageName) async throws -> CGImage {
         if let image = cache[imageName] {
             return image
         }
@@ -37,7 +37,7 @@ actor ImageStore: IImageStore {
         try Task.checkCancellation()
         
         if let task = loadingTasks[imageName] {
-            return try await task.value
+            return try await load(task)
         }
   
         let task = Task { [imageDataLoader, imageDataDecoder] in
@@ -56,6 +56,16 @@ actor ImageStore: IImageStore {
         
         loadingTasks[imageName] = task
         
-        return try await task.value
+        return try await load(task)
+    }
+    
+    // MARK: - Private Methods
+    
+    private func load(_ task: Task<CGImage, Error>) async throws -> CGImage {
+        let image = try await task.value
+        
+        try Task.checkCancellation()
+        
+        return image
     }
 }
