@@ -54,9 +54,10 @@ struct ImageView: View {
             try Task.checkCancellation()
             
             self.image = image
-            
         } catch is CancellationError {
         } catch {
+            guard !Task.isCancelled else { return }
+            
             isFailed = true
         }
     }

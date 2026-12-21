@@ -13,6 +13,10 @@ final class DependencyContainer: IDependencyContainer {
         _imageStore
     }
     
+    var dishFacade: IDishFacade {
+        _dishFacade
+    }
+    
     // MARK: - Private Singleton
     
     private lazy var _imageDataLoader: IImageDataLoader = SimulatedImageDataLoader()
@@ -23,6 +27,8 @@ final class DependencyContainer: IDependencyContainer {
         imageDataLoader: _imageDataLoader,
         imageDataDecoder: _imageDataDecoder
     )
+    
+    private lazy var _dishFacade: IDishFacade = DishFacade()
     
     // MARK: - Private Transient
 }

@@ -1,6 +1,11 @@
 import SwiftUI
 
-protocol IMenuDependencies {}
+protocol IMenuDependencies {
+    
+    // MARK: - Properties
+    
+    var dishFacade: IDishFacade { get }
+}
 
 struct MenuAssembly {
     
@@ -17,7 +22,7 @@ struct MenuAssembly {
     // MARK: - Methods
     
     func assemble() -> MenuView {
-        let viewModel = MenuViewModel()
+        let viewModel = MenuViewModel(dishFacade: dependencies.dishFacade)
         
         return MenuView(viewModel: viewModel)
     }
