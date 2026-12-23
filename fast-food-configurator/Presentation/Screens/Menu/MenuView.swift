@@ -7,6 +7,7 @@ struct MenuView: View {
     @Environment(\.appTheme) private var theme
     
     @State private var viewModel: MenuViewModel
+    @State private var selectedDishID: Dish.ID?
     
     @ViewBuilder
     private var content: some View {
@@ -44,10 +45,10 @@ struct MenuView: View {
     
     @ViewBuilder
     private func loaded(_ dishes: [Dish]) -> some View {
-        if let dish = dishes.first {
+        if let dish = selectedDish(dishes) {
             VStack(spacing: 0) {
-                ImageView(imageName: dish.imageName)
-                    .frame(maxHeight: .infinity)
+                DishCarouselView(dishes: dishes, selectedDishID: $selectedDishID)
+                        .frame(maxHeight: .infinity)
                 
                 VStack(spacing: CGFloat.spacing24) {
                     Text(dish.name)
@@ -71,5 +72,9 @@ struct MenuView: View {
             Text("Menu is empty")
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
+    }
+    
+    private func selectedDish(_ dishes: [Dish]) -> Dish? {
+        dishes.first { $0.id == selectedDishID } ?? dishes.first
     }
 }

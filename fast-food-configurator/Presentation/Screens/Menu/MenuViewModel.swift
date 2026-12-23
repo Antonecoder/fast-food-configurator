@@ -1,6 +1,7 @@
 import Observation
 
 @Observable
+@MainActor
 final class MenuViewModel {
     
     // MARK: - Nested Types
