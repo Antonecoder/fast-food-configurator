@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct DishCarouselView: View {
+struct MenuDishCarouselView: View {
     
     // MARK: - Properties
     

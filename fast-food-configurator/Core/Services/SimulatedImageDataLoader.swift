@@ -7,7 +7,7 @@ enum SimulatedImageDataLoadError: Error {
     case urlResourceError(String)
 }
 
-// Simulates loading an image from the network.
+// Simulates loading an image from the network or disk cache.
 struct SimulatedImageDataLoader: IImageDataLoader {
     
     // MARK: - IImageDataLoader

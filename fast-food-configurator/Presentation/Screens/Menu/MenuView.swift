@@ -47,7 +47,7 @@ struct MenuView: View {
     private func loaded(_ dishes: [Dish]) -> some View {
         if let dish = selectedDish(dishes) {
             VStack(spacing: 0) {
-                DishCarouselView(dishes: dishes, selectedDishID: $selectedDishID)
+                MenuDishCarouselView(dishes: dishes, selectedDishID: $selectedDishID)
                         .frame(maxHeight: .infinity)
                 
                 VStack(spacing: CGFloat.spacing24) {

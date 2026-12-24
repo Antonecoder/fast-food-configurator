@@ -14,17 +14,30 @@ actor ImageStore: IImageStore {
     private let imageDataLoader: IImageDataLoader
     private let imageDataDecoder: IImageDataDecoder
     
+    // MARK: - Static Properties
+    
+    private static let defaultCacheCostLimit = 32 * 1024 * 1024
+    
     // MARK: - Private Properties
     
+    private let cacheCostLimit: Int
+    
+    private var cacheCost: Int {
+        cache.values.reduce(0) { $0 + $1.bytesPerRow * $1.height }
+    }
+    
     private var cache = [ImageName: CGImage]()
+    private var cacheOrder = [ImageName]()
     private var loadingTasks = [ImageName: Task<CGImage, Error>]()
     
     // MARK: - Initializers
     
     init(imageDataLoader: any IImageDataLoader,
-         imageDataDecoder: any IImageDataDecoder) {
+         imageDataDecoder: any IImageDataDecoder,
+         cacheCostLimit: Int = defaultCacheCostLimit) {
         self.imageDataLoader = imageDataLoader
         self.imageDataDecoder = imageDataDecoder
+        self.cacheCostLimit = cacheCostLimit
     }
     
     // MARK: - IImageStore
@@ -49,7 +62,7 @@ actor ImageStore: IImageStore {
             
             let image = try await imageDataDecoder.decode(data: data)
             
-            cache[imageName] = image
+            store(image, imageName)
             
             return image
         }
@@ -67,5 +80,17 @@ actor ImageStore: IImageStore {
         try Task.checkCancellation()
         
         return image
+    }
+    
+    private func store(_ image: CGImage, _ imageName: ImageName) {
+        if cache.updateValue(image, forKey: imageName) == nil {
+            cacheOrder.append(imageName)
+        }
+        
+        while cacheCost > cacheCostLimit, let oldest = cacheOrder.first {
+            cacheOrder.removeFirst()
+            
+            cache[oldest] = nil
+        }
     }
 }
